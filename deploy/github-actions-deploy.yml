@@ -1,0 +1,65 @@
+name: Build & Deploy to Hetzner Rocky Linux
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-photo-field-guide
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check & build production PWA
+        run: npm run build
+
+      - name: Deploy dist/ to Hetzner via SSH + rsync
+        env:
+          DEPLOY_HOST: ${{ secrets.HETZNER_HOST }}
+          DEPLOY_USER: ${{ secrets.HETZNER_USER }}
+          DEPLOY_PORT: ${{ secrets.HETZNER_PORT || '22' }}
+          DEPLOY_PATH: ${{ secrets.HETZNER_DEPLOY_PATH || '/var/www/photo' }}
+          SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEPLOY_HOST}" ] || [ -z "${DEPLOY_USER}" ] || [ -z "${SSH_PRIVATE_KEY}" ]; then
+            echo "::error::Missing required GitHub Secrets: HETZNER_HOST, HETZNER_USER, HETZNER_SSH_KEY"
+            exit 1
+          fi
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${SSH_PRIVATE_KEY}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${DEPLOY_PORT}" -H "${DEPLOY_HOST}" >> ~/.ssh/known_hosts
+
+          # Ensure target directory exists on Rocky Linux
+          ssh -i ~/.ssh/deploy_key -p "${DEPLOY_PORT}" "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "mkdir -p '${DEPLOY_PATH}'"
+
+          # Atomic-like sync of static assets
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/deploy_key -p ${DEPLOY_PORT}" \
+            dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+
+          # Restore SELinux httpd_sys_content_t context on Rocky Linux if restorecon exists
+          ssh -i ~/.ssh/deploy_key -p "${DEPLOY_PORT}" "${DEPLOY_USER}@${DEPLOY_HOST}" \
+            "if command -v restorecon >/dev/null 2>&1; then restorecon -RF '${DEPLOY_PATH}' 2>/dev/null || true; fi"
+
+          echo "Deployed successfully to http://${DEPLOY_HOST}/photo/"
