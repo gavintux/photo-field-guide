@@ -143,7 +143,7 @@ export const App: React.FC = () => {
                   光影口袋
                 </h1>
                 <p className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">
-                  四機隨身實戰速查
+                  六機隨身實戰速查
                 </p>
               </div>
             </div>

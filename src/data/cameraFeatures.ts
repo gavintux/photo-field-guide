@@ -15,6 +15,18 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         path: '按「i」鍵 → 白平衡 → 選「K」→ 轉副指令轉盤調 K 值（2500–10000K）；若要修綠偏/洋紅，在白平衡項目按方向鍵「右」進 A-B / G-M 十字座標微調。',
         note: '可把「白平衡」放在 i 選單第一格，單手轉盤 2 秒完成！',
       },
+      z50: {
+        supported: true,
+        shortcut: '按「i」鍵 → 白平衡 → 選 K（選擇色溫）',
+        path: '① 按「i」鍵 → 選「白平衡」→ 轉主轉盤選「K」→ 轉前副轉盤直接改 K 值（2500–10000K）\n② G-M 微調：在 i 選單白平衡選項目時按「下鍵」或至相片拍攝選單進白平衡按右鍵調座標。',
+        note: '操作邏輯跟 Z6 III 幾乎完全一樣，螢幕即時預覽色調變化！',
+      },
+      zfc: {
+        supported: true,
+        shortcut: '按「i」鍵 → 白平衡 → 選 K（選擇色溫）',
+        path: '① 按「i」鍵 → 選「白平衡」→ 轉後主轉盤選「K」→ 轉前副轉盤調整 K 值（2500–10000K）\n② G-M 微調：於 MENU 相片拍攝選單 → 白平衡 → 選項目按方向鍵「右」調整 A-B / G-M 座標。',
+        note: '無反 EVF 與側翻螢幕會即時預覽色溫結果，邊轉邊看最直覺！',
+      },
       d7100: {
         supported: true,
         shortcut: '按住機背左側「WB」鍵 + 雙轉盤',
@@ -48,6 +60,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: 'i 選單 → 白平衡 → PRE 手動預設 → 長按 OK',
         path: '① 按「i」→ 白平衡 → 選「PRE 手動預設」（選 d-1～d-6）\n② 長按「OK」直到觀景窗/螢幕閃爍 PRE\n③ 把測光框對準現場光下的白紙或 18% 灰卡按快門，顯示「已取得資料」即完成。',
       },
+      z50: {
+        supported: true,
+        shortcut: 'i 選單 → 白平衡 → PRE 手動預設 → 長按 OK',
+        path: '① 按「i」→ 白平衡 → 選「PRE 手動預設」（選 d-1～d-6）\n② 長按「OK」鍵直到螢幕閃爍 PRE\n③ 將中央白框對準現場光下的白紙或灰卡按下快門，顯示取得完成即可！',
+      },
+      zfc: {
+        supported: true,
+        shortcut: 'i 選單 → 白平衡 → PRE 手動預設 → 長按 OK',
+        path: '① 按「i」→ 白平衡 → 選「PRE 手動預設」（選 d-1～d-6）\n② 長按「OK」鍵直到畫面閃爍 PRE\n③ 對準現場光下的白紙或灰卡按快門（或直接點觸控螢幕上的白色區域測色！）。',
+      },
       d7100: {
         supported: true,
         shortcut: '按住 WB 轉到 PRE → 放開後再長按 WB',
@@ -79,6 +101,18 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         path: 'MENU 相片拍攝選單 → 「ISO 感光度設定」→ 自動 ISO 控制設「開啟」→ 最高感光度建議「6400 或 12800」→ 最低快門速度選「自動（可設較快 +1 格）」或手動固定如 1/125s。',
         note: '全片幅 + IBIS 讓你可以放心把上限設到 6400–12800。',
       },
+      z50: {
+        supported: true,
+        shortcut: '按住機頂「ISO」鍵 + 轉前副轉盤快速開關 Auto ISO',
+        path: 'MENU 相片拍攝選單 → 「ISO 感光度設定」→ 自動 ISO 控制設「開啟」→ 最高感光度建議設「6400」→ 最低快門速度建議設「自動（偏快 +1）」或手動 1/125s。',
+        note: 'Z50 無機身防手震，最低快門設稍快一格能大幅減少室內手震糊片！',
+      },
+      zfc: {
+        supported: true,
+        shortcut: '機頂 ISO 實體轉盤轉到「C」或設為下限值',
+        path: '① 進 MENU 相片拍攝選單 → 「ISO 感光度設定」→ 開啟「自動 ISO 感光度控制」，設上限「6400」與最低快門「1/125s 或自動偏快」\n② 機頂 ISO 實體轉盤停在「100」即作為 Auto ISO 下限（不會鎖死，相機會從 100 往上自動拉！）。',
+        note: 'Z fc 的 ISO 實體轉盤在開啟自動 ISO 時代表「最低基準值」，非常特別要記住！',
+      },
       d7100: {
         supported: true,
         shortcut: '按住左側「ISO」鍵 + 轉前副指令轉盤開關 Auto ISO',
@@ -108,6 +142,15 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         path: 'MENU 相片拍攝選單 → 「自動包圍」→ 包圍類型選「AE 包圍」→ 設定張數「3F」與增量「1.0 或 2.0 EV」→ 建議切連拍按住快門一次拍完 3 張！',
         note: '拍完務必把張數歸零回「0F」，否則之後拍照每張都會忽亮忽暗！',
+      },
+      z50: {
+        supported: true,
+        path: 'MENU 相片拍攝選單 → 「自動包圍」→ 選「AE 包圍」→ 設定張數「3F」與間隔「1.0 或 2.0 EV」（拍完務必調回「0F」關閉！）。',
+        note: '可將正面 Fn1 或 Fn2 指定為「包圍連拍」，出遊拍風景超快！',
+      },
+      zfc: {
+        supported: true,
+        path: 'MENU 相片拍攝選單 → 「自動包圍」→ 選「AE 包圍」→ 張數選「3F」、增量選「1.0 或 2.0 EV」→ 切連拍一次拍完 3 張，拍完記得歸零「0F」。',
       },
       d7100: {
         supported: true,
@@ -140,6 +183,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '按「i」鍵 → 測光（可選「重點測光」或「高光偏重測光」）',
         path: '① 測光切換：i 選單 → 「測光」（拍舞台強烈建議用 Nikon 獨門的「高光偏重測光」，完全不怕主體過曝！）\n② 曝光鎖定：按下副選擇器搖桿中央（預設 AE-L/AF-L）。',
       },
+      z50: {
+        supported: true,
+        shortcut: '按「i」鍵 → 測光；按住機背「AE-L/AF-L」鍵鎖定',
+        path: '① 測光切換：按「i」鍵 → 「測光」（支援矩陣 / 中央偏重 / 點測光 / 高光偏重測光！）\n② 按住機背右上「AE-L/AF-L」鍵鎖定曝光後再構圖按快門。',
+      },
+      zfc: {
+        supported: true,
+        shortcut: '按「i」鍵 → 測光；按住機背「AE-L/AF-L」鍵鎖定',
+        path: '① 測光切換：按「i」鍵 → 「測光」（同樣支援好用的「高光偏重測光」拍舞台與霓虹！）\n② 按住機背「AE-L/AF-L」鍵鎖定曝光；微調亮度直接轉機頂實體曝光補償轉盤！',
+      },
       d7100: {
         supported: true,
         shortcut: '快門旁「測光鍵」+ 主轉盤；機背「AE-L/AF-L」鍵鎖定',
@@ -170,6 +223,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         path: 'MENU 自訂設定（鉛筆）→ 「a6 AF 啟動」→ 改為「僅限 AF-ON」\n（從此改用大拇指按機背 AF-ON 鍵對焦，快門鍵只管拍照！）',
         note: '建議搭配將「a1 AF-C 優先選擇」設為「釋放」，長按 AF-ON 追焦、放開即鎖焦。',
       },
+      z50: {
+        supported: true,
+        path: '① MENU 自訂設定（鉛筆）→ 「f2 自訂控制（拍攝）」→ 將「AE-L/AF-L 按鍵」指定為「AF-ON」\n② MENU 自訂設定 → 「a6 AF 啟動」→ 設為「僅限 AF-ON」。',
+        note: 'Z50 沒有獨立 AF-ON 鍵，改用大拇指按 AE-L/AF-L 鍵對焦非常順手！',
+      },
+      zfc: {
+        supported: true,
+        path: '① MENU 自訂設定（鉛筆）→ 「f2 自訂控制（拍攝）」→ 將「AE-L/AF-L 按鍵」指定為「AF-ON」\n② MENU 自訂設定 → 「a6 AF 啟動」→ 設為「僅限 AF-ON」。',
+        note: '與 Z50 相同，改造 AE-L/AF-L 鍵即擁有完整後鍵對焦體驗！',
+      },
       d7100: {
         supported: true,
         path: '① MENU 自訂設定 → 「f4 指定 AE-L/AF-L 按鍵」→ 設為「AF-ON」\n② MENU 自訂設定 → 「a4 AF 啟動」→ 設為「僅限 AF-ON」（若找不到 a4，直接設 f4 為 AF-ON 即可分離）。',
@@ -199,7 +262,19 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         shortcut: 'i 選單 → 「AF 區域模式」選「3D 追蹤」＋「主體偵測」選「人物/動物」',
         path: '① AF 模式切「AF-C」\n② AF 區域模式選「3D 追蹤」或「自動區域 AF」\n③ MENU 相片拍攝選單 → 「AF 主體偵測選項」選「自動 / 人物 / 動物 / 鳥類 / 交通工具」。',
-        note: 'Z6 III 的 3D 追蹤配眼部偵測是四台裡最輕鬆的組合！',
+        note: 'Z6 III 的 3D 追蹤配眼部偵測是六台裡最輕鬆的組合！',
+      },
+      z50: {
+        supported: true,
+        shortcut: 'i 選單 → AF 區域模式選「自動區域 AF（人物 / 動物）」',
+        path: '① 對焦切「AF-C」，i 選單 → 「AF 區域模式」選「自動區域 AF（人物）」或「自動區域 AF（動物）」\n② 多人時按方向鍵「左/右」可切換要鎖定哪隻眼睛；若要追蹤非人物體，在自動區域 AF 下按「OK」鍵叫出白框追蹤！',
+        note: '記得更新 Z50 韌體至最新版，眼部偵測流暢度會明顯升級！',
+      },
+      zfc: {
+        supported: true,
+        shortcut: 'i 選單 → AF 區域模式選「寬區域 AF (L-人物 / L-動物)」或「自動區域」',
+        path: '① 對焦切「AF-C」，i 選單 → 「AF 區域模式」選「寬區域 AF（L-人物）」或「寬區域 AF（L-動物）」\n② 把黃框移到主角範圍內，相機會只在框內抓眼部，不會誤抓背景路人！',
+        note: '「寬區域 L + 眼部偵測」比 Z50 更好用，逛街背景人多時必開！',
       },
       d7100: {
         supported: false,
@@ -232,6 +307,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '切 MF 後直接按右下「＋」放大鏡鍵放大至 100%',
         path: 'MENU 自訂設定（鉛筆）→ 「d11 峰值對焦」→ 開啟（靈敏度 2，選紅色或黃色）；拍星空時按「＋」放大一顆亮星，轉對焦環讓星點縮到最小最銳利！',
       },
+      z50: {
+        supported: true,
+        shortcut: '切 MF 後點螢幕右側觸控「＋」放大鏡圖示放大',
+        path: 'MENU 自訂設定（鉛筆）→ 「d9 峰值對焦」→ 開啟（選靈敏度 2、紅色或黃色）；注意 Z50 的放大/縮小鍵是螢幕右側的觸控鈕，按「＋」可放大至 100% 精準對星點！',
+      },
+      zfc: {
+        supported: true,
+        shortcut: '切 MF 後按機背右下實體「＋」放大鍵放大至 100%',
+        path: 'MENU 自訂設定（鉛筆）→ 「d9 峰值對焦」→ 開啟（靈敏度 2、紅或黃色）；轉動對焦環配實體「＋」鍵放大微調，側翻螢幕低角度拍微距超舒服！',
+      },
       d7100: {
         supported: false,
         shortcut: '開 Live View（按 Lv 鍵）→ 按左側「＋（QUAL）」放大畫面',
@@ -260,6 +345,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
       z6iii: {
         supported: true,
         path: '① 要存獨立 RAW 檔（星軌/後製）：MENU 相片拍攝選單 → 「間隔定時拍攝」→ 設定間隔秒數、張數、開啟「曝光平滑」→ 開始。\n② 直接機身合成 MP4 影片：MENU 相片拍攝選單 → 「縮時短片」。',
+      },
+      z50: {
+        supported: true,
+        path: '① 存獨立照片（疊星軌）：MENU 相片拍攝選單 → 「間隔定時拍攝」→ 設間隔、張數與「曝光平滑」開啟。\n② 直接機身合成 4K 影片：MENU 相片拍攝選單 → 「縮時短片」。',
+        note: 'Z50 僅支援 Micro-USB 且不支援邊拍邊供電，拍長時間縮時務必先充飽電池！',
+      },
+      zfc: {
+        supported: true,
+        path: '① 存獨立照片（星軌）：MENU 相片拍攝選單 → 「間隔定時拍攝」→ 開啟「曝光平滑」與「靜音拍攝」省快門壽命。\n② 直接機身合成 4K 縮時：MENU 相片拍攝選單 → 「縮時短片」。',
+        note: 'Z fc 支援 USB-C 邊充邊供電，插著 PD 行動電源拍整晚縮時超安心！',
       },
       d7100: {
         supported: true,
@@ -291,6 +386,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '模式轉盤 U1 / U2 / U3',
         path: '① 先在 A/S/M 調好光圈、快門、AF、Auto ISO、連拍等所有設定\n② MENU 設定選單（扳手）→ 「儲存使用者設定」→ 選「儲存至 U1 / U2 / U3」。',
       },
+      z50: {
+        supported: true,
+        shortcut: '模式轉盤 U1 / U2',
+        path: '① 先調好所有拍攝參數（光圈、AF-C 眼部對焦、Auto ISO、連拍）\n② MENU 設定選單（扳手）→ 「儲存使用者設定」→ 存至「U1」或「U2」。',
+      },
+      zfc: {
+        supported: false,
+        shortcut: '無 U1/U2 轉盤！改用「機頂實體轉盤 + 我的選單 + i 選單」',
+        path: 'Z fc 採復古機械轉盤設計，沒有 U1/U2 記憶檔位。\n實戰替代法：透過 ISO 轉盤下方撥桿秒切 P/S/A/M，並把最常調的 12 項設定排進「i 選單」與「我的選單」，一樣 2 秒到位！',
+      },
       d7100: {
         supported: true,
         shortcut: '模式轉盤 U1 / U2',
@@ -319,6 +424,14 @@ export const CAMERA_FEATURES: CameraFeature[] = [
       z6iii: {
         supported: true,
         path: '① 播放檢視閃爍：MENU 播放選單 → 「播放顯示選項」→ 勾選「高光」（看照片時按上下鍵切到閃爍高光頁）。\n② 拍攝即時監看：按「DISP」切出即時直方圖；錄影可開自訂 g14 斑馬紋。',
+      },
+      z50: {
+        supported: true,
+        path: '① 播放閃爍高光：MENU 播放選單 → 「播放顯示選項」→ 勾選「高光」（檢視照片時按方向鍵上下切出高光閃爍頁）。\n② 拍攝即時監看：連按「DISP」顯示即時直方圖。',
+      },
+      zfc: {
+        supported: true,
+        path: '① 播放閃爍高光：MENU 播放選單 → 「播放顯示選項」→ 勾選「高光」並按 OK。\n② 拍攝即時監看：連按「DISP」切出即時直方圖，搭配機頂 EV 實體轉盤一轉修回不爆白！',
       },
       d7100: {
         supported: true,
@@ -349,6 +462,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '按「DISP」循環切換出電子水平儀',
         path: '① 構圖格線：MENU 自訂設定 → 「d16 構圖格線顯示」開 + 「d17 構圖格線類型」選 3×3。\n② 水平儀：拍攝時連按「DISP」鍵叫出雙軸水平儀。',
       },
+      z50: {
+        supported: true,
+        shortcut: '按「DISP」切出電子水平儀；自訂 d7 開構圖格線',
+        path: '① 構圖格線：MENU 自訂設定 → 「d7 構圖格線顯示」→ 「開啟」。\n② 水平儀：拍攝時連按機背「DISP」鍵切換直到出現水平儀。',
+      },
+      zfc: {
+        supported: true,
+        shortcut: '按「DISP」切出電子水平儀；自訂 d7 開構圖格線',
+        path: '① 構圖格線：MENU 自訂設定 → 「d7 構圖格線顯示」→ 「開啟」。\n② 水平儀：拍攝時連按「DISP」鍵叫出雙軸水平儀（側翻螢幕低角度拍建築超準！）。',
+      },
       d7100: {
         supported: true,
         path: '① 觀景窗格線：MENU 自訂設定 → 「d2 觀景器格線顯示」設「開啟」。\n② 水平儀：Live View 模式下按「info」切換出水平儀；也能在「f2 指定 Fn 按鍵」設為觀景器虛擬水平儀！',
@@ -377,6 +500,18 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         path: 'MENU 設定選單（扳手）→ 「靜音模式」→ 設為「開啟」（同時關閉對焦嗶聲與機械快門聲）。',
         note: '部分堆疊式感光元件果凍效應極低，但室內 LED 燈下若看到條紋，請至相片拍攝選單開「高頻減輕閃爍」或切回機械快門。',
+      },
+      z50: {
+        supported: true,
+        shortcut: 'MENU 相片拍攝選單 → 「靜音拍攝」→ 開啟',
+        path: 'MENU 相片拍攝選單 → 「靜音拍攝」→ 設為「開啟」（並可在 i 選單加入靜音拍攝快速開關）。',
+        note: '開靜音快門時內建閃燈不可用，室內 LED 燈源下留意果凍或橫條紋！',
+      },
+      zfc: {
+        supported: true,
+        shortcut: 'MENU 相片拍攝選單 → 「靜音拍攝」→ 開啟',
+        path: 'MENU 相片拍攝選單 → 「靜音拍攝」→ 設為「開啟」（建議放進 i 選單方便進美術館/餐廳一鍵開關）。',
+        note: '拍快速移動物體或 LED 燈下易有果凍或條紋，平常請切回關閉。',
       },
       d7100: {
         supported: false,
@@ -407,6 +542,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '機背左下「釋放模式鍵」→ 選「自拍 2 秒」',
         path: '① 按釋放模式鍵切到「自拍」→ 於自訂設定 c3 設定延遲為「2 秒」\n② 或開自訂設定「d5 曝光延遲模式」設 1–2 秒（無反沒有反光鏡震動，2 秒自拍已極度穩固）。',
       },
+      z50: {
+        supported: true,
+        shortcut: '按機背下方「釋放模式鍵」→ 選「自拍」',
+        path: '① 按方向鍵下方「釋放模式鍵」切到「自拍」→ 至自訂設定「c2 自拍」設延遲為「2 秒」\n② 或開自訂設定「d4 曝光延遲模式」設 2 秒（無反相機無反光鏡機震，2 秒延遲極穩！）。',
+      },
+      zfc: {
+        supported: true,
+        shortcut: '按機背「釋放模式鍵」→ 選「自拍 2 秒」',
+        path: '① 按「釋放模式鍵」切「自拍」→ 至自訂設定「c2 自拍」將延遲改為「2 秒」\n② 也可開自訂設定「d4 曝光延遲模式」設 1–2 秒，按快門放手後自動穩定曝光。',
+      },
       d7100: {
         supported: true,
         shortcut: '釋放轉盤切「自拍」或「Mup」；或開 d4 曝光延遲',
@@ -432,12 +577,23 @@ export const CAMERA_FEATURES: CameraFeature[] = [
     englishTitle: 'Bulb / Time Mode (>30s)',
     category: 'shooting_mode',
     whenNeeded: '白天裝 ND1000 減光鏡拍超滑水面、拍煙火或超過 30 秒長曝時',
-    keywords: ['B快門', 'Bulb', '超過30秒', '長曝', '煙火', 'ND1000', 'Time'],
+    keywords: ['B快門', 'Bulb', '超過30秒', '長曝', '煙火', 'ND1000', 'Time', '1/3 STEP'],
     cameras: {
       z6iii: {
         supported: true,
         path: '切「M 模式」把快門往慢轉到底：\n• 30" → 「Bulb」（按住快門線才曝）→ 「Time」（按一下開始、再按一下結束，不用一直按著！）\n• Z6 III 還能至自訂設定「d6 擴展快門速度」直接設最長 900 秒（15 分鐘），完全免快門線！',
         note: 'd6 擴展快門是 Z6 III 超級隱藏神功能，設 60s/120s/300s 直接機身倒數！',
+      },
+      z50: {
+        supported: true,
+        path: '切「M 模式」將主指令轉盤往慢轉過 30"：\n• 「Bulb」：按住快門曝光、放開結束\n• 「Time」：按一下開始、再按一下結束（不需快門線也能長曝超過 30 秒，建議配手機 SnapBridge 遙控按開始與結束防晃！）。',
+        note: '注意 Z50 機身沒有傳統有線快門線孔，遙控需用藍牙 ML-L7 或手機 SnapBridge！',
+      },
+      zfc: {
+        supported: true,
+        shortcut: '機頂快門實體轉盤直接有「B」與「T」檔！4–30 秒請轉「1/3 STEP」',
+        path: '① 拍 4 秒～30 秒：撥桿切「M」→ 快門轉盤務必轉到「1/3 STEP」→ 用後主轉盤就能調出 5s～30s！\n② 超過 30 秒：直接把機頂快門轉盤轉到「T（Time，按一下開始、再按一下結束）」或「B（Bulb）」！',
+        note: 'Z fc 也沒有有線快門線孔，用「T 檔 + 2 秒自拍 / SnapBridge 遙控」最穩！',
       },
       d7100: {
         supported: true,
@@ -466,6 +622,14 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         path: 'MENU 相片拍攝選單 → 「長時間曝光減低雜訊」→ 拍單張夜景開「開啟」；拍煙火、星軌或縮時務必設「關閉」（否則曝 30 秒就要再等 30 秒黑屏！）。',
       },
+      z50: {
+        supported: true,
+        path: 'MENU 相片拍攝選單 → 「長時間曝光減低雜訊」→ 單張長曝夜景可「開啟」，拍煙火、星軌與縮時務必設「關閉」。',
+      },
+      zfc: {
+        supported: true,
+        path: 'MENU 相片拍攝選單 → 「長時間曝光減低雜訊」→ 拍煙火或星軌務必設「關閉」，避免每張拍完卡黑屏。',
+      },
       d7100: {
         supported: true,
         path: 'MENU 拍攝選單 → 「長時間曝光減低雜訊」→ 拍煙火/星軌關掉，拍單張長曝風景可開啟。',
@@ -493,6 +657,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: 'i 選單 → 「減震（VR）」快速切換',
         path: 'MENU 相片拍攝選單 → 「減震」：手持開「正常」（拍搖拍追焦開「運動」）；上腳架切「關閉」。',
       },
+      z50: {
+        supported: true,
+        shortcut: 'i 選單 → 「光學減震」（Z DX 鏡頭無鏡身實體 VR 開關！）',
+        path: 'Z50 無機身防手震，且 Z DX 16-50mm / 50-250mm 鏡身沒有實體 VR 撥桿！必須進「i 選單」或 MENU 相片拍攝選單 → 「光學減震」開關（上腳架務必進選單關掉！）。',
+      },
+      zfc: {
+        supported: true,
+        shortcut: 'i 選單 → 「光學減震」（上腳架請從選單關閉）',
+        path: 'Z fc 無機身防手震；若裝有 VR 的 Z DX 鏡頭（如 16-50mm VR），請由「i 選單」或相片拍攝選單 → 「光學減震」切換（手持正常 / 搖拍運動 / 上腳架關閉）。',
+      },
       d7100: {
         supported: true,
         path: 'D7100 機身無防手震，直接看鏡頭側邊的實體「VR」撥桿：手持開 ON，上腳架撥 OFF。',
@@ -519,6 +693,16 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         shortcut: 'i 選單 → 影像品質；雙卡在相片拍攝選單設定',
         path: '① 影像品質：i 選單選「NEF (RAW) + JPEG 精細」（RAW 建議選「高效★」省空間畫質無損）\n② 雙卡：MENU 相片拍攝選單 → 「第二插槽的作用」→ 重要場合選「備份」或「RAW 主要 / JPEG 次要」。',
+      },
+      z50: {
+        supported: true,
+        shortcut: 'i 選單 → 「影像品質」選 NEF (RAW) + JPEG 精細',
+        path: '按「i」鍵 → 「影像品質」選「RAW」或「RAW + FINE」（位元深度於相片拍攝選單設 14 位元畫質最佳）。Z50 為單 SD 卡槽（在電池倉旁）。',
+      },
+      zfc: {
+        supported: true,
+        shortcut: 'i 選單 → 「影像品質」選 NEF (RAW) + JPEG 精細',
+        path: '按「i」鍵 → 「影像品質」選「RAW」或「RAW + FINE」。Z fc 為單 SD 卡槽（位於底部電池蓋內，注意裝腳架快拆板時會擋住卡槽）。',
       },
       d7100: {
         supported: true,
@@ -550,6 +734,14 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '同時長按「刪除鍵（垃圾桶）」+「ISO 鍵」2 秒（雙鍵快格！）',
         path: 'MENU 設定選單（扳手）→ 「格式化記憶卡」→ 選擇插槽 1（CFexpress）或插槽 2（SD）→ 確定。',
       },
+      z50: {
+        supported: true,
+        path: 'MENU 設定選單（扳手）→ 「格式化記憶卡」→ 選「確定」（Z50 沒有雙鍵快格，建議把「格式化記憶卡」加入「我的選單」第一格！）。',
+      },
+      zfc: {
+        supported: true,
+        path: 'MENU 設定選單（扳手）→ 「格式化記憶卡」→ 選「確定」（同樣無雙鍵快格，建議放進「我的選單」省時間！）。',
+      },
       d7100: {
         supported: true,
         shortcut: '同時長按「刪除鍵」+「測光鍵（皆標有紅字 FORMAT）」2 秒，出現 For 閃爍再按一次即格式化！',
@@ -576,6 +768,14 @@ export const CAMERA_FEATURES: CameraFeature[] = [
       z6iii: {
         supported: true,
         path: 'MENU 網路選單 → 「連接至智慧型裝置」→ 配對手機 App「SnapBridge」（藍牙自動傳 2MP 小圖，要原圖可切 Wi-Fi 模式；若大量傳 RAW 建議用 USB-C 線直連手機或讀卡機最快！）。',
+      },
+      z50: {
+        supported: true,
+        path: 'MENU 設定選單（扳手）→ 「連接至智慧型裝置」→ 配對手機「SnapBridge」App（藍牙可自動背景傳 2MP 打卡圖，要原解析度或 RAW 請在 App 切 Wi-Fi 連線下載）。',
+      },
+      zfc: {
+        supported: true,
+        path: 'MENU 設定選單（扳手）→ 「連接至智慧型裝置」→ 配對「SnapBridge」App（也可直接用 USB-C 線連手機或讀卡機高速傳原圖！）。',
       },
       d7100: {
         supported: false,

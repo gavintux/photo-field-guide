@@ -1,4 +1,4 @@
-const CACHE_NAME = 'photo-field-guide-v1';
+const CACHE_NAME = 'photo-field-guide-v2';
 const BASE_ASSETS = ['/photo/', '/photo/index.html', '/photo/manifest.json', '/photo/icon.svg'];
 
 self.addEventListener('install', (event) => {

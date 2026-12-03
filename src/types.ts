@@ -1,4 +1,4 @@
-export type CameraId = 'z6iii' | 'd7100' | '60d' | 'a6400';
+export type CameraId = 'z6iii' | 'z50' | 'zfc' | 'd7100' | '60d' | 'a6400';
 
 export type TabId = 'scenarios' | 'kelvin' | 'poses' | 'cameras';
 

@@ -1,7 +1,7 @@
 {
   "name": "光影口袋 · 隨身攝影與機身速查",
   "short_name": "光影口袋",
-  "description": "Nikon Z6 III / D7100 / Canon 60D / Sony α6400 拍攝情境、色溫模擬、人物擺姿與機身功能速查",
+  "description": "Nikon Z6 III / Z50 / Z fc / D7100 / Canon 60D / Sony α6400 拍攝情境、色溫模擬、人物擺姿與機身功能速查",
   "start_url": "/photo/",
   "scope": "/photo/",
   "display": "standalone",

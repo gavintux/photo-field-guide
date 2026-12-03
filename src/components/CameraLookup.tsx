@@ -72,7 +72,7 @@ export const CameraLookup: React.FC<Props> = ({ activeCamera, searchQuery }) => 
             className="text-xs px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-amber-500/20 text-zinc-700 dark:text-zinc-200 font-medium flex items-center gap-1.5 transition-colors"
           >
             <Cpu className="w-3.5 h-3.5" />
-            {showSpecs ? '收合四機規格對照' : '四機規格與 ISO 上限'}
+            {showSpecs ? '收合六機規格對照' : '六機規格與 ISO 上限'}
           </button>
         </div>
 
@@ -190,7 +190,7 @@ export const CameraLookup: React.FC<Props> = ({ activeCamera, searchQuery }) => 
           }`}
         >
           {compareAll ? <Columns2 className="w-4 h-4" /> : <Square className="w-4 h-4" />}
-          {compareAll ? '四台機身並排對照中' : `僅顯示 ${cam.shortName}（點此四機並排）`}
+          {compareAll ? '六台機身並排對照中' : `僅顯示 ${cam.shortName}（點此六機並排）`}
         </button>
       </div>
 
