@@ -34,7 +34,7 @@ jobs:
           DEPLOY_HOST: ${{ secrets.HETZNER_HOST }}
           DEPLOY_USER: ${{ secrets.HETZNER_USER }}
           DEPLOY_PORT: ${{ secrets.HETZNER_PORT || '22' }}
-          DEPLOY_PATH: ${{ secrets.HETZNER_DEPLOY_PATH || '/var/www/photo' }}
+          DEPLOY_PATH: ${{ secrets.HETZNER_DEPLOY_PATH || '/var/www/html/photo' }}
           SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_KEY }}
         run: |
           set -euo pipefail
