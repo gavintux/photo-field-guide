@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   Aperture,
+  BarChart3,
   Bookmark,
   Camera,
   ChevronRight,
@@ -27,6 +28,7 @@ interface Props {
   favorites: string[];
   onToggleFavorite: (id: string) => void;
   onJumpToKelvin: (kelvin: number) => void;
+  onJumpToHistogram: () => void;
   onJumpToPose: (poseId: string) => void;
 }
 
@@ -47,6 +49,7 @@ export const ScenarioExplorer: React.FC<Props> = ({
   favorites,
   onToggleFavorite,
   onJumpToKelvin,
+  onJumpToHistogram,
   onJumpToPose,
 }) => {
   const [category, setCategory] = useState<ScenarioCategory | 'all' | 'fav'>('all');
@@ -316,13 +319,25 @@ export const ScenarioExplorer: React.FC<Props> = ({
 
               {/* Active Camera Specific Tip */}
               <div className="rounded-2xl p-4 bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-1.5">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className={`text-xs font-bold uppercase tracking-wider ${cam.accentColor}`}>
                     {cam.name} 實戰重點
                   </span>
-                  <span className="text-[11px] text-zinc-500">
-                    {formatFocalForCamera(selected.focalLengthFF, cam.cropFactor)}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] text-zinc-500">
+                      {formatFocalForCamera(selected.focalLengthFF, cam.cropFactor, activeCamera)}
+                    </span>
+                    <button
+                      onClick={() => {
+                        setSelected(null);
+                        onJumpToHistogram();
+                      }}
+                      className="text-[11px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 font-medium flex items-center gap-1"
+                    >
+                      <BarChart3 className="w-3 h-3" />
+                      直方圖判讀
+                    </button>
+                  </div>
                 </div>
                 <p className="text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed">
                   {selected.cameraNotes[activeCamera]}
@@ -333,7 +348,7 @@ export const ScenarioExplorer: React.FC<Props> = ({
               <div className="space-y-2">
                 <h4 className="text-sm font-semibold flex items-center gap-1.5 text-zinc-900 dark:text-zinc-100">
                   <Compass className="w-4 h-4 text-sky-400" />
-                  取景與構圖建議（推薦焦段：{formatFocalForCamera(selected.focalLengthFF, cam.cropFactor)}）
+                  取景與構圖建議（{formatFocalForCamera(selected.focalLengthFF, cam.cropFactor, activeCamera)}）
                 </h4>
                 <ul className="space-y-1.5 text-sm text-zinc-700 dark:text-zinc-300">
                   {selected.framingTips.map((tip, i) => (

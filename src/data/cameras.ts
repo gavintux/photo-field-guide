@@ -1,9 +1,22 @@
-import { CameraId, CameraProfile } from '../types';
+import { BrandName, CameraId, CameraProfile } from '../types';
+
+export const BRAND_ORDER: BrandName[] = ['Nikon', 'Apple', 'Canon', 'Sony'];
+
+export const BRAND_META: Record<
+  BrandName,
+  { label: string; tagline: string; dotColor: string }
+> = {
+  Nikon: { label: 'Nikon', tagline: '全幅＆APS-C 無反 / 單眼', dotColor: 'bg-amber-400' },
+  Apple: { label: 'Apple iPhone', tagline: '隨身計算攝影旗艦', dotColor: 'bg-violet-400' },
+  Canon: { label: 'Canon', tagline: '經典 APS-C 單眼', dotColor: 'bg-rose-400' },
+  Sony: { label: 'Sony', tagline: '輕巧即時眼部追焦無反', dotColor: 'bg-sky-400' },
+};
 
 export const CAMERAS: CameraProfile[] = [
   {
     id: 'z6iii',
     brand: 'Nikon',
+    deviceType: 'camera',
     name: 'Nikon Z6 III',
     shortName: 'Z6 III',
     sensor: '全片幅 24.5MP（部分堆疊式）',
@@ -20,7 +33,7 @@ export const CAMERAS: CameraProfile[] = [
     customModes: '轉盤 U1 / U2 / U3',
     quickMenuButton: '機背「i」鍵（12 格自訂速控選單）',
     strengths: [
-      '六台中高感畫質最強，夜拍 ISO 6400–12800 仍非常乾淨',
+      '全部機種中高感畫質最強，夜拍 ISO 6400–12800 仍非常乾淨',
       '內建強力 5 軸防手震，手持慢快門與低光容錯極高',
       '3D 追蹤 + 眼部偵測對焦，人像與動態拍攝最省心',
     ],
@@ -32,6 +45,7 @@ export const CAMERAS: CameraProfile[] = [
   {
     id: 'z50',
     brand: 'Nikon',
+    deviceType: 'camera',
     name: 'Nikon Z50',
     shortName: 'Z50',
     sensor: 'APS-C (DX) 20.9MP CMOS',
@@ -60,6 +74,7 @@ export const CAMERAS: CameraProfile[] = [
   {
     id: 'zfc',
     brand: 'Nikon',
+    deviceType: 'camera',
     name: 'Nikon Z fc',
     shortName: 'Z fc',
     sensor: 'APS-C (DX) 20.9MP CMOS',
@@ -88,6 +103,7 @@ export const CAMERAS: CameraProfile[] = [
   {
     id: 'd7100',
     brand: 'Nikon',
+    deviceType: 'camera',
     name: 'Nikon D7100',
     shortName: 'D7100',
     sensor: 'APS-C 24.1MP（無低通濾鏡）',
@@ -116,6 +132,7 @@ export const CAMERAS: CameraProfile[] = [
   {
     id: '60d',
     brand: 'Canon',
+    deviceType: 'camera',
     name: 'Canon EOS 60D',
     shortName: 'Canon 60D',
     sensor: 'APS-C 18MP CMOS',
@@ -144,6 +161,7 @@ export const CAMERAS: CameraProfile[] = [
   {
     id: 'a6400',
     brand: 'Sony',
+    deviceType: 'camera',
     name: 'Sony ILCE-6400 (α6400)',
     shortName: 'Sony α6400',
     sensor: 'APS-C 24.2MP Exmor CMOS',
@@ -169,6 +187,93 @@ export const CAMERAS: CameraProfile[] = [
       'Sony 預設白平衡在室內偶爾偏綠或偏冷，人像建議微調白平衡往 M+1 / A+1',
     ],
   },
+  {
+    id: 'iphone17pro',
+    brand: 'Apple',
+    deviceType: 'phone',
+    name: 'iPhone 17 Pro',
+    shortName: 'iPhone 17 Pro',
+    sensor: '三鏡頭 48MP Pro Fusion（13 / 24 / 100mm + 8x）',
+    cropFactor: 1.0,
+    mount: '0.5x / 1x / 2x / 4x / 8x',
+    accentColor: 'text-violet-600 dark:text-violet-400',
+    badgeBg: 'bg-violet-500/15 border-violet-500/50 text-violet-800 dark:text-violet-300',
+    isoSweetSpot: 800,
+    isoMaxUsable: 3200,
+    hasIBIS: true,
+    ibisNote: '第二代感光元件位移式光學防手震 + 錄影動作模式，手持夜拍極穩',
+    hasEyeAF: true,
+    afSummary: '自動人臉／寵物偵測＋LiDAR 夜間對焦（拍完還能事後切換景深焦點！）',
+    customModes: '設定 → 相機 → 保留設定（記憶風格/曝光/ProRAW）',
+    quickMenuButton: '側邊「相機控制」實體鍵 ＋ 畫面頂部控制列',
+    strengths: [
+      '三顆鏡頭全面 48MP，4x（100mm）人像與 8x（200mm）望遠畫質遠勝歷代 iPhone',
+      '新一代「攝影風格」觸控調盤能即時微調底色（色溫）與色調（對比），拍完還可無損再改！',
+      '48MP Apple ProRAW 保留驚人寬容度，且支援 USB-C 高速直傳電腦或外接硬碟',
+    ],
+    watchOuts: [
+      '原生相機沒有直接顯示即時直方圖與手動 K 值，進階控光建議搭配 Halide / Lightroom / Project Indigo',
+      '夜間對著強路燈或霓虹拍攝仍可能有鏡頭鬼影，稍微偏移拍攝角度即可避開',
+    ],
+  },
+  {
+    id: 'iphone14max',
+    brand: 'Apple',
+    deviceType: 'phone',
+    name: 'iPhone 14 Max',
+    shortName: 'iPhone 14 Max',
+    sensor: '6.7" Photonic Engine（0.5x / 1x / 2x-3x）',
+    cropFactor: 1.0,
+    mount: '0.5x / 1x / 2x（Pro Max 含 3x）',
+    accentColor: 'text-indigo-600 dark:text-indigo-400',
+    badgeBg: 'bg-indigo-500/15 border-indigo-500/50 text-indigo-800 dark:text-indigo-300',
+    isoSweetSpot: 640,
+    isoMaxUsable: 2500,
+    hasIBIS: true,
+    ibisNote: '感光元件位移式光學防手震 + 動作模式，日常手持與邊走邊拍都很穩',
+    hasEyeAF: true,
+    afSummary: '智慧人臉追蹤＋長按螢幕啟動 AE/AF 鎖定（再上下滑動小太陽微調曝光！）',
+    customModes: '設定 → 相機 → 保留設定（記住上次模式與曝光調整）',
+    quickMenuButton: '點按上方「^」展開列（閃燈 / 夜間 / EV / 風格）',
+    strengths: [
+      '6.7 吋大螢幕取景與檢視構圖非常舒服，Photonic Engine 讓室內低光細節進步顯著',
+      '「原況照片（Live Photo）→ 事後切長時間曝光」免 ND 鏡就能拍出絲絹瀑布與車流光軌',
+      '若為 14 Pro Max 版本更支援 48MP ProRAW 與 2x（48mm）無損裁切人像焦段',
+    ],
+    watchOuts: [
+      '在 1x 以外盡量使用原生倍率按鈕（0.5x / 1x / 2x / 3x），避免雙指亂縮放造成數位模糊',
+      '開「智慧型 HDR」在逆光或夜景容易把暗部拉太亮顯平淡，記得滑動小太陽壓低 -0.3～-0.7 EV',
+    ],
+  },
+  {
+    id: 'iphone13pro',
+    brand: 'Apple',
+    deviceType: 'phone',
+    name: 'iPhone 13 Pro',
+    shortName: 'iPhone 13 Pro',
+    sensor: '三鏡頭 12MP（13 / 26mm f/1.5 / 77mm 3x）+ LiDAR',
+    cropFactor: 1.0,
+    mount: '0.5x / 1x / 3x（含 2cm 微距）',
+    accentColor: 'text-fuchsia-600 dark:text-fuchsia-400',
+    badgeBg: 'bg-fuchsia-500/15 border-fuchsia-500/50 text-fuchsia-800 dark:text-fuchsia-300',
+    isoSweetSpot: 640,
+    isoMaxUsable: 2000,
+    hasIBIS: true,
+    ibisNote: '主鏡頭感光元件位移式防手震＋3x 望遠光學防手震，手持夜拍可靠',
+    hasEyeAF: true,
+    afSummary: '三鏡頭皆支援夜間模式＋LiDAR 輔助暗部人像對焦',
+    customModes: '設定 → 相機 → 保留設定（記住 ProRAW 與攝影風格）',
+    quickMenuButton: '上方「^」展開控制列 ＋ 左下小花「微距控制」',
+    strengths: [
+      '3x（77mm）光學望遠拍半身人像、寵物、美食壓縮感極佳，構圖乾淨無變形',
+      '支援 Apple ProRAW（12MP），大逆光或複雜色溫時開 RAW 回家可輕鬆救回白平衡與高光',
+      '支援「微距控制（小花開關）」，最近 2 公分拍花蕊、露珠與公仔細節超清楚',
+    ],
+    watchOuts: [
+      '暗光下切 3x 望遠有時會自動跳回 1x 主鏡數位裁切，靠近明亮光源或改用 ProRAW / 第三方 App 鎖鏡',
+      '原生 JPEG 銳化感偶爾偏重，重要風景或人像建議開 Apple ProRAW 畫質會自然細膩很多',
+    ],
+  },
 ];
 
 export const CAMERA_MAP: Record<CameraId, CameraProfile> = {
@@ -178,12 +283,38 @@ export const CAMERA_MAP: Record<CameraId, CameraProfile> = {
   d7100: CAMERAS[3],
   '60d': CAMERAS[4],
   a6400: CAMERAS[5],
+  iphone17pro: CAMERAS[6],
+  iphone14max: CAMERAS[7],
+  iphone13pro: CAMERAS[8],
 };
 
 /**
- * Computes approximate equivalent focal length guidance for APS-C cameras.
+ * Computes equivalent focal length guidance for cameras OR native zoom buttons for iPhones.
  */
-export function formatFocalForCamera(ffRange: string, cropFactor: number): string {
+export function formatFocalForCamera(
+  ffRange: string,
+  cropFactor: number,
+  cameraId?: CameraId
+): string {
+  if (cameraId && CAMERA_MAP[cameraId]?.deviceType === 'phone') {
+    const nums = ffRange.match(/\d+/g)?.map(Number) || [];
+    const avg = nums.length >= 2 ? (nums[0] + nums[1]) / 2 : nums[0] || 28;
+    if (avg <= 22) return `建議用 0.5x 超廣角（13mm）或 1x（對應 ${ffRange}）`;
+    if (avg <= 36) return `建議用 1x 主鏡頭（24–26mm，對應 ${ffRange}）`;
+    if (avg <= 65) {
+      if (cameraId === 'iphone13pro') return `建議用 1x 靠近或 3x 退兩步（對應 ${ffRange}）`;
+      return `建議用 2x 焦段（48mm，對應 ${ffRange}）`;
+    }
+    if (avg <= 120) {
+      if (cameraId === 'iphone17pro') return `建議用 4x 望遠（100mm，對應 ${ffRange}）`;
+      if (cameraId === 'iphone13pro') return `建議用 3x 望遠（77mm，對應 ${ffRange}）`;
+      return `建議用 2x / 3x 望遠鏡頭（對應 ${ffRange}）`;
+    }
+    return cameraId === 'iphone17pro'
+      ? `建議用 4x–8x 望遠（100–200mm，對應 ${ffRange}）`
+      : `建議用最高光學倍率（3x 望遠，對應 ${ffRange}）`;
+  }
+
   if (cropFactor === 1.0) return `${ffRange}（全片幅原焦段）`;
   const nums = ffRange.match(/\d+/g);
   if (!nums || nums.length === 0) return ffRange;

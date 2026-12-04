@@ -1,10 +1,22 @@
-export type CameraId = 'z6iii' | 'z50' | 'zfc' | 'd7100' | '60d' | 'a6400';
+export type CameraId =
+  | 'z6iii'
+  | 'z50'
+  | 'zfc'
+  | 'd7100'
+  | '60d'
+  | 'a6400'
+  | 'iphone17pro'
+  | 'iphone14max'
+  | 'iphone13pro';
 
-export type TabId = 'scenarios' | 'kelvin' | 'poses' | 'cameras';
+export type BrandName = 'Nikon' | 'Apple' | 'Canon' | 'Sony';
+
+export type TabId = 'scenarios' | 'kelvin' | 'histogram' | 'poses' | 'cameras';
 
 export interface CameraProfile {
   id: CameraId;
-  brand: 'Nikon' | 'Canon' | 'Sony';
+  brand: BrandName;
+  deviceType: 'camera' | 'phone';
   name: string;
   shortName: string;
   sensor: string;

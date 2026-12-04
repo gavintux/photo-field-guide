@@ -209,7 +209,7 @@ export const PoseAndFraming: React.FC<Props> = ({
                     <div className="flex flex-wrap gap-2 text-[11px]">
                       <span className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center gap-1">
                         <Camera className="w-3 h-3 text-sky-400" />
-                        {formatFocalForCamera(pose.focalLength.replace('等效 ', ''), cam.cropFactor)}
+                        {formatFocalForCamera(pose.focalLength.replace('等效 ', ''), cam.cropFactor, activeCamera)}
                       </span>
                       <span className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">
                         📐 機位：{pose.cameraHeight}

@@ -45,6 +45,22 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         path: '① 按「Fn」→ 選「白平衡」→ 往下捲到最底「色溫/濾鏡（C.Temp./Filter）」\n② 按方向鍵「右」進入：上下調 K 值（2500–9900K），再按右可調 A-B / G-M 十字軸。',
         note: 'Sony 室內常微偏綠，拍人像把座標往 M+1、A+0.5 推非常自然！',
       },
+      iphone17pro: {
+        supported: true,
+        shortcut: '側邊「相機控制鍵」或右上角「攝影風格」調色盤即時調暖/冷',
+        path: '① 原生相機：開啟「新一代攝影風格」拖曳調色盤可即時調暖黃或冷藍（且拍完進相簿還能無損重調！）。\n② 精準輸入 K 值：原生相機無數字 K 滑桿；若需精準鎖定 3600K/6200K，請開「Apple ProRAW」事後調，或用 Halide / Lightroom 相機手動設 K 值！',
+        note: '開 Apple ProRAW 拍下，回家在相簿或 Lightroom 改白平衡完全無損！',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '點上方「^」→「攝影風格」切換暖色調/冷色調',
+        path: '① 原生相機：點螢幕上方「^」→「攝影風格」可調暖度（預設往暖色調留住夕陽、往冷色調抑黃燈）。\n② 精準 K 值：原生相機無數字 K 值，建議開 ProRAW（Pro Max）或用 Lightroom Mobile 內建相機手動鎖 K 值與 Tint！',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '點上方「^」→「攝影風格」＋ 開啟 Apple ProRAW 保留白平衡空間',
+        path: '① 原生相機：點上方「^」→ 選「攝影風格」調「暖度」滑桿（-50 至 +50）。\n② 精準 K 值：開啟右上「RAW（Apple ProRAW）」再進 Lightroom 精調 K 值與 G-M，或直接用 Halide / ProCamera 現場鎖定 K 值！',
+      },
     },
   },
   {
@@ -84,6 +100,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         shortcut: 'Fn → 白平衡 → 自訂設定',
         path: '① 按「Fn」→ 白平衡 → 捲到最下方「自訂設定（Custom Set）」\n② 將螢幕中央圓圈對準現場光下的白紙或灰卡，按下轉輪中央鍵測量\n③ 存至「自訂 1/2/3」並套用。',
+      },
+      iphone17pro: {
+        supported: false,
+        shortcut: '原生相機不支援灰卡測白平衡；用第三方專業相機 App 或拍 ProRAW 事後吸管校色',
+        path: 'iPhone 原生相機無灰卡自訂白平衡。\n實戰替代法：開啟「Apple ProRAW」並在同光源下多拍一張白紙/灰卡，進 Lightroom 用白平衡滴管點一下白紙再批次套用！或改用 ProCamera / Halide 鎖定現場白平衡。',
+      },
+      iphone14max: {
+        supported: false,
+        shortcut: '用 Lightroom / Halide 相機鎖白平衡，或拍灰卡事後校正',
+        path: '原生相機無自訂白平衡（PRE）。\n替代法：使用免費 Lightroom Mobile 內建專業相機（支援白平衡鎖定 WB Lock），或連拍一張白紙回家套用校色。',
+      },
+      iphone13pro: {
+        supported: false,
+        shortcut: '開 Apple ProRAW 搭灰卡事後滴管校色，或用 Lightroom 相機 WB Lock',
+        path: '原生相機不支援灰卡測量。\n替代法：開右上「RAW」拍一張含白紙的參考照，進 Lightroom 滴管一點瞬間精準還原，或使用 Lightroom / ProCamera 的 WB Lock。',
       },
     },
   },
@@ -128,6 +159,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         path: 'MENU 相機1（第9頁）→ 「ISO」→ 選「ISO AUTO」按右鍵設下限 100 / 上限「3200 或 6400」；同頁「ISO AUTO 最小快門速度」選「較快（Faster）」或直接指定 1/250s。',
         note: 'α6400 無 IBIS，把最小快門設為「較快」或手動 1/160s 以上大幅降低手震率！',
       },
+      iphone17pro: {
+        supported: false,
+        shortcut: '原生相機全自動決定 ISO 與快門；手動控 ISO 請用 Halide / Lightroom 相機',
+        path: 'iPhone 原生相機由系統自動配對 ISO 與快門（無法設上限）。\n替代法：滑動螢幕「小太陽」降低曝光補償（-0.7 EV）可間接迫使系統壓低 ISO 減少雜訊；要完全手動設 ISO/快門請用 Lightroom Mobile（免費）或 Halide！',
+      },
+      iphone14max: {
+        supported: false,
+        shortcut: '原生相機自動配對 ISO；降曝光 -0.7 EV 可有效壓低暗部雜訊',
+        path: '原生相機不開放自訂 ISO 上限。\n進階控光可使用免費 Adobe Lightroom App 內的「專業模式（Pro）」手動指定 ISO 與快門速度。',
+      },
+      iphone13pro: {
+        supported: false,
+        shortcut: '原生相機自動控制；需手動鎖 ISO 請切 Lightroom / Halide 相機',
+        path: '原生相機不支援自訂 ISO 上限。若想在夜拍壓低雜訊，請架腳架讓夜間模式自動拉長秒數、降低 ISO，或使用 Lightroom Pro 模式手動鎖 ISO 100。',
+      },
     },
   },
   {
@@ -167,6 +213,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '按方向鍵「左」（過片模式）→ 捲到 BRK C / BRK S',
         path: '按轉輪左鍵（過片模式）→ 選「連續階段曝光（BRK C）」→ 按左右鍵挑「1.0EV 3張」或「2.0EV 3張」→ 按住快門直到 3 張拍完自動停止。',
         note: '拍完記得把過片模式切回「單張」或「連拍」。',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '原生自動啟用「智慧型 HDR 5」（免手動疊圖）＋ 開 ProRAW 動態範圍更寬',
+        path: 'iPhone 原生相機已內建多幀「智慧型 HDR」自動合成亮暗部！\n若要極致 HDR 寬容度：開啟「48MP Apple ProRAW」（本身已融合多張包圍曝光資料），或使用 Hydra / ProCamera 執行手動 ±2 EV 3 張 AEB。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '系統內建「智慧型 HDR 4」自動處理高反差',
+        path: '原生相機已預設開啟智慧型 HDR（高反差逆光自動多張合成）。若想保留手動包圍 3 張曝光，可使用 Lightroom HDR 模式或 ProCamera 的 AEB 功能。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '內建「智慧型 HDR 4」＋ 開 Apple ProRAW 保留最高亮暗細節',
+        path: '系統預設啟用智慧型 HDR；高反差夕陽強烈建議打開右上「RAW（ProRAW）」，它已內含多幀 HDR 資訊且保留 12-bit 調整空間！',
       },
     },
   },
@@ -208,6 +269,22 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: 'Fn → 測光模式；機背撥桿切至「AEL」按中央鍵鎖定',
         path: '① 測光模式：按 Fn 或 MENU 相機1（第9頁）→ 「測光模式」（可選「點測光」或「整個螢幕平均」或「高光」—拍舞台選高光超穩！）\n② 將機背撥桿切到「AEL」，按住中央鍵鎖定曝光。',
       },
+      iphone17pro: {
+        supported: true,
+        shortcut: '長按螢幕目標 1 秒出現黃色「AE/AF 鎖定」＋ 上下滑動小太陽調 EV',
+        path: '① 對準人物臉部或天空亮部「長按螢幕 1–2 秒」，直到上方跳出黃色「AE/AF 鎖定」即鎖住對焦與測光！\n② 接著手指上下滑動（或用側邊「相機控制鍵」調曝光）微調亮度，重新構圖不會再亂跳亮度！',
+        note: '可在「設定 → 相機 → 保留設定」開啟「曝光調整」，就能在頂部看到固定 EV 尺標！',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '長按螢幕 1 秒出現「AE/AF 鎖定」＋ 上下滑動小太陽',
+        path: '① 長按螢幕上你想以它為亮度基準的位置約 1–2 秒，上方出現黃色「AE/AF 鎖定」\n② 上下滑動右側「小太陽」調整曝光補償，或點上方「^」→「±」精準設定 -2.0 到 +2.0 EV。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '長按螢幕 1 秒鎖定「AE/AF」＋ 滑動小太陽或點上方「±」',
+        path: '① 長按畫面中的主體臉部或高光區，出現黃色「AE/AF 鎖定」即完成曝光與對焦鎖定\n② 拖曳小太陽微調亮暗，再移動手機構圖按下快門！',
+      },
     },
   },
   {
@@ -247,6 +324,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         path: '① MENU 相機1（第6頁）→ 「半按快門 AF」→ 設為「關」\n② MENU 相機2（第8頁）→ 「自訂鍵（拍攝）」→ 將「AEL 按鈕」指定為「AF 開啟（AF On）」。',
         note: '記得把機背實體撥桿切在對應位置，大拇指按下去就啟動即時追蹤/眼部對焦！',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '長按螢幕啟動「AE/AF 鎖定」＋ 側邊「相機控制鍵」支援兩段式半按鎖焦！',
+        path: '① 支援最新「相機控制鍵兩段式輕按」：至「設定 → 相機 → 相機控制」開啟「AE/AF 鎖定」，輕按半下即鎖焦測光、再按到底拍攝，手感極像真相機！\n② 或直接長按螢幕鎖定 AE/AF。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '長按螢幕 1 秒「AE/AF 鎖定」即可分離對焦與按快門',
+        path: '長按螢幕目標出現「AE/AF 鎖定」後，你可以連續按實體音量鍵或快門鍵多拍幾張，系統都不會再亂重新對焦或重測光（點螢幕空白處即可解除）。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '長按螢幕 1 秒「AE/AF 鎖定」鎖住焦點連按快門',
+        path: '長按螢幕欲對焦位置出現黃色「AE/AF 鎖定」即可鎖死焦點，之後按音量鍵當實體快門連拍，焦點完全不會亂跑。',
       },
     },
   },
@@ -292,6 +384,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         path: '① MENU 相機1（第6頁）→ 「臉部/眼部 AF 設定」→ 臉部/眼部優先「開」，被攝體偵測可切「人」或「動物」\n② 對焦模式設「AF-C」、對焦區域選「追蹤：擴充彈性定點」→ 半按快門即自動咬住眼睛不放！',
         note: '可自訂 C1 鍵快速切換「人 / 動物」眼部對焦！',
       },
+      iphone17pro: {
+        supported: true,
+        shortcut: '自動辨識人臉、貓狗寵物＋拍完還能在相簿事後點選「切換對焦對象」！',
+        path: '原生相機拍照時自動鎖定畫面中的人物與寵物（出現黃色偵測框＋左下「f」人像深度標記），連一般拍照模式都會自動記錄景深資訊，拍完進相簿點一下另一位主角就能切換焦點！',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '自動人臉偵測＋點選目標螢幕追蹤',
+        path: '拍攝時系統自動框選畫面中人臉並優先對焦；若多人同框，直接輕點想對焦那個人的臉部即可鎖定追蹤。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '自動人臉追蹤＋LiDAR 輔助暗光人像對焦',
+        path: '原生相機自動追蹤人臉並搭配 LiDAR 雷射掃描提升低光對焦速度；拍毛孩或多人時輕點主角臉部即可指定優先對焦點。',
+      },
     },
   },
   {
@@ -332,6 +439,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '切 MF 轉對焦環自動放大＋邊緣紅線提示',
         path: 'MENU 相機1（第13頁）：\n① 「峰值設定」→ 峰值顯示「開」（等級：中，顏色：紅或黃）\n② 「MF 輔助」→ 「開」（一轉對焦環自動局部放大 5.9x / 11.7x，超直覺！）',
       },
+      iphone17pro: {
+        supported: false,
+        shortcut: '原生相機無手動對焦峰值；改用 Halide / ProCamera / Final Cut Camera 開啟峰值！',
+        path: 'iPhone 原生相機僅支援觸控點選對焦。\n若拍星空或微距需要「手動對焦環 + 對焦峰值（紅/綠邊線）+ 局部放大」，使用 Halide、ProCamera 或 Apple 官方免費 Final Cut Camera（錄影）皆完整支援！',
+      },
+      iphone14max: {
+        supported: false,
+        shortcut: '原生無峰值；需手動拉焦與對焦峰值請用 Halide / Lightroom 相機',
+        path: '原生相機無手動對焦滑桿與峰值顯示。安裝免費 Lightroom Mobile（專業模式點 MF）或 Halide 即有對焦峰值與手動無限遠對焦！',
+      },
+      iphone13pro: {
+        supported: false,
+        shortcut: '原生無峰值；微距請善用左下「小花」開關，手動對焦請用 Halide / Lightroom',
+        path: '拍花卉微距請先至「設定 → 相機」開啟「微距控制」，靠近時可手動切換微距鏡頭；若要對焦峰值與手動焦距滑桿請用 Lightroom Mobile 或 Halide。',
+      },
     },
   },
   {
@@ -370,6 +492,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         path: 'MENU 相機1（第4頁）→ 「間隔拍攝功能」→ 間隔拍攝設「開」→ 設定開始延遲、間隔秒數、張數，並將「AE 追蹤靈敏度」設為「低」（防止亮度閃爍）→ 回拍攝畫面按一次快門啟動！',
         note: '拍完為獨立照片，可用 Sony Imaging Edge Desktop 或剪輯軟體合成縮時。',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '原生相機左滑切「縮時攝影（Time-Lapse）」直接合成 4K 影片',
+        path: '① 直接出縮時影片：打開相機往左滑到「縮時攝影」，架上腳架按紅鍵開始，系統自動依總拍攝時間智慧調整間隔並直接合成影片！\n② 要存獨立 RAW 照片疊星軌：改用 ProCamera / Even Longer 等間隔拍攝 App。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '原生相機切「縮時攝影」一鍵自動合片',
+        path: '打開相機滑至最左側「縮時攝影」，上腳架按下錄影鍵即可（建議開飛航模式防來電中斷、插行動電源保電）。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '原生相機切「縮時攝影」自動穩定輸出影片',
+        path: '相機最左側即為「縮時攝影」，系統自動依拍攝長度計算影格間隔並做防抖處理；開拍前建議長按螢幕鎖定 AE/AF 防止日落過程亮度閃爍！',
       },
     },
   },
@@ -411,6 +548,22 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '模式轉盤 1 / 2',
         path: '① 先調好全部參數（含眼部對焦與過片模式）\n② MENU 相機1（第3頁）→ 「記憶（Memory）」→ 存入「1」或「2」（對應轉盤 1/2），還能存 M1–M4 在記憶卡上！',
       },
+      iphone17pro: {
+        supported: true,
+        shortcut: '設定 → 相機 →「保留設定」（記住上次焦段、風格、ProRAW、曝光）',
+        path: '前往「設定 → 相機 → 保留設定」，全部開啟您常用的項目（相機模式、攝影風格、曝光調整、ProRAW 與解析度控制、微距控制），下次打開相機就會停在您的順手設定，不再每次歸零！',
+        note: '另可在「設定 → 相機 → 相機控制」自訂實體鍵快捷功能。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '設定 → 相機 →「保留設定」記住曝光調整與拍攝模式',
+        path: '開啟「設定 → 相機 → 保留設定」，勾選「相機模式」、「攝影風格」、「曝光調整」、「原況照片」，即可大幅減少每次重調的麻煩！',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '設定 → 相機 →「保留設定」記住 ProRAW、微距控制與曝光',
+        path: '強烈建議到「設定 → 相機 → 保留設定」打開「Apple ProRAW」、「微距控制」、「曝光調整」與「攝影風格」，讓相機每次打開都照你的習慣就位！',
+      },
     },
   },
   {
@@ -446,6 +599,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '拍攝當下就能看到即時斑馬紋！',
         path: 'MENU 相機2（第6頁）→ 「斑馬紋設定」→ 斑馬紋顯示「開」→ 斑馬紋等級選「100+」（出現條紋代表即將死白，往回減 EV 直到條紋剛好消失即可！）。',
         note: '拍完檢視按「上（DISP）」切直方圖頁也能看閃爍高光。',
+      },
+      iphone17pro: {
+        supported: false,
+        shortcut: '原生相機無即時斑馬紋；進階拍攝用 Halide / ProCamera 開斑馬紋＋即時直方圖',
+        path: '原生相機不顯示過曝斑馬紋。\n替代法：① 拍攝時隨時觀察亮部並下滑小太陽保細節；② 需要即時斑馬紋（Zebra）與高光警示請使用 Halide、ProCamera 或 Blackmagic Camera！',
+      },
+      iphone14max: {
+        supported: false,
+        shortcut: '原生相機無斑馬紋；開 ProRAW 或用 Halide / Lightroom 檢視過曝警示',
+        path: '原生相機無斑馬紋過曝警示。重要高反差場景建議改用 Lightroom Mobile 相機（支援即時過曝斑馬紋）或 Halide！',
+      },
+      iphone13pro: {
+        supported: false,
+        shortcut: '原生無斑馬紋；用 Lightroom Mobile / Halide 開啟即時過曝警告',
+        path: '原生相機不提供高光閃爍警告。拍雪景、婚紗或夕陽時，改用免費 Lightroom 相機開啟「亮部修剪警示」或拍 Apple ProRAW 保住高光！',
       },
     },
   },
@@ -485,6 +653,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         shortcut: '按方向鍵「上（DISP）」切換電子水平儀',
         path: '① 格線：MENU 相機2（第6頁）→ 「格線」→ 選「三分線格線」。\n② 水平儀：拍攝時連按方向鍵「上（DISP）」直到畫面出現電子水平儀（若沒出現，先至相機2「DISP 按鈕」勾選水平儀）。',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '設定 → 相機 → 開啟「格線」與「水平儀」',
+        path: '前往「設定 → 相機」→ 構圖區塊：\n① 開啟「格線」（九宮格三分線）\n② 開啟「水平儀」（橫拍時畫面中央出現水平輔助線，90° 俯拍食物時會出現「雙十字重疊」對準超神！）。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '設定 → 相機 → 開啟「格線」與「水平儀」',
+        path: '前往「設定 → 相機」開啟「格線」與「水平儀」（iOS 17 以上即內建獨立水平儀開關，平拍看水平橫線、垂直俯拍美食看雙十字對齊！）。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '設定 → 相機 → 開啟「格線」與「水平儀」',
+        path: '前往「設定 → 相機」打開「格線」與「水平儀」（確保已更新至 iOS 17 以上），從此海平面與建築線條絕不再拍歪！',
       },
     },
   },
@@ -526,6 +709,22 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         path: 'MENU 相機2（第4頁）→ 「靜音拍攝」→ 設為「開」（並於設定選單關閉「音頻訊號」提示音）。',
         note: '開靜音快門時閃光燈不可用，且拍快速移動物體或螢光燈下易有果凍變形或橫條紋。',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '按住左側「動作按鈕」切為靜音模式即完全無快門聲',
+        path: '台灣/國際版 iPhone 只要透過「動作按鈕」或控制中心開啟「靜音模式」，拍照即完全無聲（並可同時關閉閃光燈避免干擾展場）。',
+        note: '註：日本購入機型在當地漫遊時受法規限制可能無法靜音。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '撥下左側實體「靜音開關（露出橘色）」即完全無快門聲',
+        path: '將機身左側上方靜音鍵往下撥（看到橘色標記），拍照即完全靜音！拍原況照片時也可在控制中心降音量。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '撥下左側實體「靜音開關」即完全無快門聲',
+        path: '將左側靜音開關撥至靜音位置即可無聲拍攝，非常適合美術館、音樂會與拍熟睡嬰兒！',
       },
     },
   },
@@ -569,6 +768,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '按轉輪「左鍵（過片模式）」→ 選「自拍定時器（單張）2 秒」',
         path: '按方向鍵「左」→ 選「自拍定時器（單張）」→ 按左右鍵選「2 秒」即可。無反相機無反光鏡機震，配合電子前簾快門（開）極為清晰！',
       },
+      iphone17pro: {
+        supported: true,
+        shortcut: '點上方「^」→「計時器」選 3 秒或 10 秒（也可用 Apple Watch 遙控！）',
+        path: '① 上腳架夜拍防晃：點上方「^」→ 計時器選「3 秒」（或用藍牙快門／Apple Watch 相機遙控器按快門完全不碰手機！）\n② 合照選「10 秒」會自動連拍 10 張挑最佳表情！',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '點上方「^」→「計時器」選 3 秒防震 / 10 秒合照',
+        path: '點畫面頂端「^」展開列 → 點碼錶「計時器」圖示選 3 秒（腳架夜拍必開）或 10 秒（自拍合照），有 Apple Watch 也能直接當無線遙控器兼取景螢幕！',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '點上方「^」→「計時器」選 3 秒 / 10 秒',
+        path: '點頂部「^」→ 計時器設 3 秒防觸碰螢幕震動（特別是上腳架拍 30 秒星空時必開！）。',
+      },
     },
   },
   {
@@ -608,6 +822,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         path: '① 切「M 模式」，並確認「過片模式」為單張（連拍時無法進入 BULB）、「靜音拍攝」為關\n② 快門往慢轉過 30" 就會出現「BULB」，搭配快門線或手機遙控拍攝。',
       },
+      iphone17pro: {
+        supported: true,
+        shortcut: '兩招長曝：① 原況照片事後切「長時間曝光」② 上腳架觸發「夜間模式 30 秒」',
+        path: '① 白天瀑布 / 車流（免 ND 鏡！）：開右上「原況照片」拍完 → 進相簿點左上「原況」改「長時間曝光」\n② 銀河 / 暗夜長曝：上腳架靜止 3 秒，夜間模式自動解鎖「30 秒」最長曝光！（要超過 30 秒 B 快門請用 Even Longer / Slow Shutter Cam）。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '① 原況照片 → 相簿切「長時間曝光」② 腳架靜止觸發「夜間模式 30 秒」',
+        path: '① 拍流水/車軌：開「原況照片」穩拍 → 相簿左上切換「長時間曝光」\n② 拍星空/夜景：上腳架不動 3 秒，點左上月亮圖示將滑桿拉到最右邊「最長 30 秒」！',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '① 原況照片切「長時間曝光」② 腳架觸發「夜間模式 30 秒」',
+        path: '① 白天絲絹流水用「原況照片 → 長時間曝光」超神奇不用裝減光鏡\n② 暗夜上腳架靜止會自動解鎖 30 秒夜間模式，搭配 Apple ProRAW 拍銀河效果一流！',
+      },
     },
   },
   {
@@ -641,6 +870,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
       a6400: {
         supported: true,
         path: 'MENU 相機1（第10頁）→ 「長時間曝光雜訊消除」→ 拍煙火、星軌、縮時請設「關」避免每拍一張就卡死等待。',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '由系統計算攝影多幀合成自動降噪，無需等待雙倍黑屏！',
+        path: 'iPhone 夜間模式 30 秒是透過多幀連續曝光即時疊圖降噪，拍完 1 秒內就能繼續拍下一張，不會像單眼那樣卡黑屏等 30 秒！',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: 'Photonic Engine 自動多幀降噪，無須手動開關',
+        path: '系統自動於夜間模式執行多幀疊合降噪，拍完立即存檔可繼續拍下一張。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '夜間模式自動多幀降噪，免等黑屏處理',
+        path: '開 Apple ProRAW 拍長曝會保留較自然的細微顆粒（不會過度塗抹成油畫），回家進 Lightroom AI 降噪畫質更上層樓！',
       },
     },
   },
@@ -678,6 +922,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
       a6400: {
         supported: true,
         path: 'α6400 機身無防手震；若使用 Sony OSS 防手震鏡頭，至 MENU 相機2（第4頁）→ 「SteadyShot」開關（部分鏡頭鏡身有實體 OSS 開關），上腳架請切「關」。',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '全自動智慧防手震（上腳架自動偵測靜止，不需手動關閉！）',
+        path: 'iPhone 內建陀螺儀能精準偵測是否已架在腳架上，靜止時自動停用補償並解鎖 30 秒夜間模式；錄影跑步時可於錄影畫面右上開啟「動作模式」超強防抖！',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '全自動偵測腳架靜止（免手動關閉防手震）＋ 錄影支援「動作模式」',
+        path: '不需像單眼一樣手動關防手震，上腳架自動穩定；手持奔跑錄影記得點左上小人跑步圖示開啟「動作模式」！',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '全自動感光元件位移式防手震，上腳架自動偵測免關閉',
+        path: '系統自動判斷手持或腳架狀態，無需手動切換防手震開關。',
       },
     },
   },
@@ -719,6 +978,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         shortcut: '按「Fn」→ 檔案格式選 RAW 或 RAW & JPEG',
         path: 'MENU 相機1（第1頁）→ 「檔案格式」選「RAW」或「RAW & JPEG」。α6400 為單 SD 卡槽。',
       },
+      iphone17pro: {
+        supported: true,
+        shortcut: '設定 → 相機 → 格式 → 開啟「ProRAW 與解析度控制」（最高 48MP！）',
+        path: '① 至「設定 → 相機 → 格式」開啟「ProRAW 與解析度控制」，預設可選「HEIF 最高（省空間 48MP）」或「ProRAW 最高（極致修圖寬容度）」\n② 拍攝畫面右上角可一鍵點開/關閉 RAW（注意 48MP ProRAW 每張約 50–75MB，可接 USB-C 外接 SSD 備份！）。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '設定 → 相機 → 格式（若為 14 Pro Max 可開 48MP Apple ProRAW）',
+        path: '① 至「設定 → 相機 → 格式」選擇「高效率（HEIF）」省空間或「最相容（JPEG）」\n② 若為 14 Pro Max 版本可開啟「Apple ProRAW」並設為 48MP（一般 14 Plus/Max 需透過 Halide / Lightroom 相機拍攝 12MP DNG RAW）。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '設定 → 相機 → 格式 → 開啟「Apple ProRAW」',
+        path: '前往「設定 → 相機 → 格式」打開「Apple ProRAW」開關，之後在相機畫面右上角就能隨時一鍵點選「RAW」開關（每張約 25MB，大逆光或複雜色溫強烈建議打開！）。',
+      },
     },
   },
   {
@@ -755,6 +1029,21 @@ export const CAMERA_FEATURES: CameraFeature[] = [
         supported: true,
         path: 'MENU 設定選單（黃箱第5頁）→ 「格式化」→ 按確認（建議把「格式化」加入「我的選單」省去翻 5 頁！）。',
       },
+      iphone17pro: {
+        supported: true,
+        shortcut: '無記憶卡！定期清理「照片 → 最近刪除」或接 USB-C 外接 SSD 匯出釋放空間',
+        path: 'iPhone 使用內建儲存空間：刪除照片後記得進「照片 → 更多項目 → 最近刪除 → 全選刪除」才會立刻釋放容量！17 Pro 支援高速 USB-C 直插外接 SSD 備份 48MP ProRAW 與錄影檔。',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '照片 → 最近刪除清空空間，或開啟「iCloud 照片 → 最佳化 iPhone 儲存空間」',
+        path: '無須格式化記憶卡；出國連拍前先至「設定 → 一般 → iPhone 儲存空間」確認剩餘容量，並清空「最近刪除」相簿騰出空間。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '清空「最近刪除」相簿釋放容量，ProRAW 大檔可 AirDrop 至 Mac 備份',
+        path: '拍完大量 ProRAW 後，透過 AirDrop 或傳輸線匯入 Mac 後刪除並清空「最近刪除」，即可瞬間釋放數十 GB 空間。',
+      },
     },
   },
   {
@@ -788,6 +1077,79 @@ export const CAMERA_FEATURES: CameraFeature[] = [
       a6400: {
         supported: true,
         path: '播放照片按「Fn」鍵（或 MENU 網路 → 「傳送至智慧型手機功能」）→ 選擇在相機上選取影像 → 手機用「Imaging Edge Mobile / Creators\' App」掃描螢幕 QR Code 連線下載。',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '本身就在手機上！傳給同行親友用 AirDrop（選項開「所有照片資料」傳原檔）',
+        path: '拍完直接點相簿分享 → AirDrop 秒傳同行 iPhone（點上方「選項」可決定是否附帶 ProRAW 與位置資訊），或透過 USB-C 10Gbps 高速直傳 Mac / 外接硬碟！',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: 'AirDrop 秒傳親友，跨系統傳 Android 可用共享相簿連結或通訊軟體開「原圖」',
+        path: '直接在手機相簿編修後透過 AirDrop 分享無損原圖，或開啟 iCloud 共享相簿讓整團旅伴一起存取！',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: 'AirDrop 秒傳原圖與 ProRAW 至 Mac / 親友手機',
+        path: '分享給朋友直接 AirDrop 最快零壓縮；傳 LINE 記得勾選左下「原圖」才不會被壓糊！',
+      },
+    },
+  },
+  {
+    id: 'histogram-view',
+    title: '直方圖即時顯示與回放判讀（亮度＋RGB 三色）',
+    englishTitle: 'Live & Playback Histogram',
+    category: 'display_assist',
+    whenNeeded: '大太陽螢幕反光看不準明暗、確認天空或白雪有沒有過曝死白、或做向右曝光（ETTR）時',
+    keywords: ['直方圖', 'histogram', '曝光', '過曝', '欠曝', 'RGB', 'ETTR', '色階', '亮暗'],
+    cameras: {
+      z6iii: {
+        supported: true,
+        shortcut: '拍攝時連按「DISP」叫出即時直方圖；播放時按上下鍵看 RGB 三色直方圖',
+        path: '① 拍攝即時顯示：連按機背「DISP」鍵切換出右下角即時亮度直方圖（若沒出現，至自訂設定「d19/d20 自訂螢幕拍攝顯示」勾選直方圖）。\n② 回放 RGB 三色直方圖：MENU 播放選單 → 「播放顯示選項」→ 勾選「概覽」與「RGB 直方圖」，看照片時按上下鍵即可精準檢查紅/綠/藍單色是否爆掉！',
+        note: '拍紅花、夕陽或霓虹時務必切到 RGB 三色直方圖，防止紅色通道單獨過曝！',
+      },
+      z50: {
+        supported: true,
+        shortcut: '拍攝連按「DISP」顯示即時直方圖；播放勾選「概覽 / RGB」',
+        path: '① 拍攝即時顯示：連按機背「DISP」鍵叫出即時直方圖。\n② 回放 RGB 直方圖：MENU 播放選單 → 「播放顯示選項」→ 勾選「概覽」與「高光」並按 OK，檢視照片按方向鍵上下即可看 RGB 分色直方圖！',
+      },
+      zfc: {
+        supported: true,
+        shortcut: '拍攝連按「DISP」顯示即時直方圖 ＋ 轉機頂 EV 實體盤微調！',
+        path: '① 拍攝即時顯示：連按機背「DISP」鍵叫出右下角即時直方圖，邊看波形邊轉機頂 EV 轉盤把山峰移到不撞牆，手感無敵！\n② 回放 RGB 直方圖：MENU 播放選單 → 「播放顯示選項」→ 勾選「概覽」與「高光」。',
+      },
+      d7100: {
+        supported: true,
+        shortcut: '拍完按播放鍵 → 按方向鍵「上 / 下」切出 RGB 直方圖頁',
+        path: 'D7100 光學觀景窗看不到即時直方圖，但拍完回放看非常清楚！\n① 先進 MENU 播放選單 → 「播放顯示選項」→ 勾選「概覽（含 RGB 直方圖）」與「高光」並按 OK。\n② 拍完按播放鍵，按方向鍵上/下就能看到亮度＋R/G/B 四張直方圖！',
+        note: '大太陽下別相信 LCD 肉眼亮度，直接看回放直方圖最準！',
+      },
+      '60d': {
+        supported: true,
+        shortcut: '回放按「INFO」鍵切換亮度 / RGB 直方圖；Live View 按「INFO」看即時直方圖',
+        path: '① 即時直方圖：開啟 Live View 後連按「INFO」鍵即可疊加即時直方圖。\n② 拍完回放：按播放鍵 → 連按「INFO」切換到直方圖頁（想改看 RGB 三色：MENU 藍色播放選單 2 → 「直方圖顯示」由「亮度」改為「RGB」！）。',
+      },
+      a6400: {
+        supported: true,
+        shortcut: '拍攝連按方向鍵「上（DISP）」叫出即時直方圖',
+        path: '① 拍攝即時顯示：連按轉輪「上（DISP）」鍵直到右下角出現即時直方圖（若沒出現，至 MENU 相機2 → 「DISP 按鈕」勾選「柱狀圖」）。\n② 回放 RGB 直方圖：按播放鍵後按方向鍵「上（DISP）」直接一次顯示「亮度＋R/G/B 四組直方圖」！',
+        note: '搭配斑馬紋 100+ 一起用，從此絕不會拍出死白廢片！',
+      },
+      iphone17pro: {
+        supported: true,
+        shortcut: '原生相機無即時直方圖；即時看用 Halide / Lightroom，拍完看用 Lightroom / Metapho',
+        path: '① 拍攝當下看即時直方圖：使用免費「Adobe Lightroom Mobile 內建相機（專業模式開啟直方圖）」或「Halide / ProCamera」，立刻擁有完整即時 RGB 直方圖與斑馬紋！\n② 拍完檢視直方圖：iPhone 原生「照片」App 點下方「i」只顯示光圈快門 ISO，匯入 Lightroom Mobile 或免費工具「Metapho / Raw Power」即可完整檢視 RGB 直方圖！',
+      },
+      iphone14max: {
+        supported: true,
+        shortcut: '即時直方圖用免費 Lightroom 相機 / Halide；拍完判讀用 Lightroom',
+        path: '① 現場即時直方圖：開啟免費 Adobe Lightroom Mobile → 點右下相機切「專業模式」→ 設定開啟「直方圖」，即可邊滑曝光邊看波形不撞牆！\n② 原生相機拍完後，可於 Lightroom / Snapseed / Darkroom 開啟照片查看精準色階直方圖。',
+      },
+      iphone13pro: {
+        supported: true,
+        shortcut: '搭配 Lightroom Mobile 相機或 Halide 顯示即時直方圖',
+        path: '原生相機介面走極簡風格未顯示直方圖。\n推薦做法：大太陽雪地或逆光夕陽時，改用 Lightroom Mobile（免費）內建相機開啟「即時直方圖」或拍 Apple ProRAW 進 Lightroom 檢查高光是否撞右牆！',
       },
     },
   },

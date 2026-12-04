@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Aperture,
-  Camera,
+  BarChart3,
   ClipboardCheck,
   Compass,
   Moon,
@@ -14,12 +14,15 @@ import {
 } from 'lucide-react';
 import { CameraLookup } from './components/CameraLookup';
 import { ChecklistModal } from './components/ChecklistModal';
+import { DeviceSelector } from './components/DeviceSelector';
+import { HistogramLab } from './components/HistogramLab';
 import { KelvinLab } from './components/KelvinLab';
 import { PoseAndFraming } from './components/PoseAndFraming';
 import { ScenarioExplorer } from './components/ScenarioExplorer';
 import { CAMERA_FEATURES } from './data/cameraFeatures';
-import { CAMERAS } from './data/cameras';
+import { CAMERA_MAP } from './data/cameras';
 import { PRE_SHOOT_CHECKLIST } from './data/checklist';
+import { HISTOGRAM_LESSONS, HISTOGRAM_PATTERNS } from './data/histogram';
 import { POSES } from './data/poses';
 import { SCENARIOS } from './data/scenarios';
 import { CameraId, TabId } from './types';
@@ -34,9 +37,10 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export const App: React.FC = () => {
-  const [activeCamera, setActiveCamera] = useState<CameraId>(() =>
-    readStorage<CameraId>('pfg_camera', 'z6iii')
-  );
+  const [activeCamera, setActiveCamera] = useState<CameraId>(() => {
+    const stored = readStorage<CameraId>('pfg_camera', 'z6iii');
+    return CAMERA_MAP[stored] ? stored : 'z6iii';
+  });
   const [activeTab, setActiveTab] = useState<TabId>('scenarios');
   const [darkMode, setDarkMode] = useState<boolean>(() =>
     readStorage<boolean>('pfg_dark', true)
@@ -89,6 +93,13 @@ export const App: React.FC = () => {
         scenarios: SCENARIOS.filter((s) =>
           [s.title, s.subtitle, ...s.tags, s.wbPreset].join(' ').toLowerCase().includes(q)
         ).length,
+        histogram:
+          HISTOGRAM_PATTERNS.filter((p) =>
+            [p.title, p.summary, ...p.keywords].join(' ').toLowerCase().includes(q)
+          ).length +
+          HISTOGRAM_LESSONS.filter((l) =>
+            [l.title, l.summary, ...l.bullets].join(' ').toLowerCase().includes(q)
+          ).length,
         poses: POSES.filter((p) =>
           [p.title, p.bestFor, p.sayToSubject].join(' ').toLowerCase().includes(q)
         ).length,
@@ -112,6 +123,12 @@ export const App: React.FC = () => {
       icon: <Thermometer className="w-4 h-4" />,
     },
     {
+      id: 'histogram',
+      label: '直方圖教室',
+      shortLabel: '直方圖',
+      icon: <BarChart3 className="w-4 h-4" />,
+    },
+    {
       id: 'poses',
       label: '姿勢與取景',
       shortLabel: '姿勢構圖',
@@ -119,8 +136,8 @@ export const App: React.FC = () => {
     },
     {
       id: 'cameras',
-      label: '機身功能',
-      shortLabel: '機身',
+      label: '機種功能',
+      shortLabel: '機種',
       icon: <SlidersHorizontal className="w-4 h-4" />,
     },
   ];
@@ -131,7 +148,7 @@ export const App: React.FC = () => {
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pb-24 sm:pb-12 transition-colors">
       {/* Top Sticky Header */}
       <header className="sticky top-0 z-30 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/90">
-        <div className="max-w-5xl mx-auto px-4 py-3 space-y-3">
+        <div className="max-w-5xl mx-auto px-4 py-3 space-y-2.5">
           {/* Row 1: Brand + Global Search + Utilities */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 shrink-0">
@@ -143,7 +160,7 @@ export const App: React.FC = () => {
                   光影口袋
                 </h1>
                 <p className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">
-                  六機隨身實戰速查
+                  9 機種隨身實戰速查
                 </p>
               </div>
             </div>
@@ -155,7 +172,7 @@ export const App: React.FC = () => {
                 type="text"
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
-                placeholder="全站快搜：逆光、色溫、縮時、反光鏡預鎖、情侶姿勢…"
+                placeholder="全站快搜：逆光、色溫、直方圖、ETTR、縮時、情侶姿勢…"
                 className="w-full pl-9 pr-8 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
               />
               {globalSearch && (
@@ -194,28 +211,8 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Row 2: Active 4-Camera Selector Bar */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-            <span className="text-[11px] text-zinc-500 shrink-0 flex items-center gap-1 font-medium">
-              <Camera className="w-3.5 h-3.5" /> 手上相機：
-            </span>
-            {CAMERAS.map((c) => {
-              const selected = c.id === activeCamera;
-              return (
-                <button
-                  key={c.id}
-                  onClick={() => setActiveCamera(c.id)}
-                  className={`shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
-                    selected
-                      ? `${c.badgeBg} shadow-xs scale-[1.02]`
-                      : 'bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
-                  }`}
-                >
-                  {c.shortName}
-                </button>
-              );
-            })}
-          </div>
+          {/* Row 2: Brand-Grouped Device Selector ("手上機種") */}
+          <DeviceSelector activeCamera={activeCamera} onSelect={setActiveCamera} />
 
           {/* Desktop Navigation Tabs */}
           <nav className="hidden sm:flex items-center gap-1 pt-0.5">
@@ -225,7 +222,7 @@ export const App: React.FC = () => {
                 <button
                   key={t.id}
                   onClick={() => setActiveTab(t.id)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all ${
+                  className={`px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all ${
                     active
                       ? 'bg-amber-500 text-zinc-950 shadow-sm shadow-amber-500/20'
                       : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -234,13 +231,24 @@ export const App: React.FC = () => {
                   {t.icon}
                   {t.label}
                   {matchCounts && t.id === 'scenarios' && (
-                    <span className="text-[10px] px-1.5 rounded-full bg-black/15">{matchCounts.scenarios}</span>
+                    <span className="text-[10px] px-1.5 rounded-full bg-black/15">
+                      {matchCounts.scenarios}
+                    </span>
+                  )}
+                  {matchCounts && t.id === 'histogram' && (
+                    <span className="text-[10px] px-1.5 rounded-full bg-black/15">
+                      {matchCounts.histogram}
+                    </span>
                   )}
                   {matchCounts && t.id === 'poses' && (
-                    <span className="text-[10px] px-1.5 rounded-full bg-black/15">{matchCounts.poses}</span>
+                    <span className="text-[10px] px-1.5 rounded-full bg-black/15">
+                      {matchCounts.poses}
+                    </span>
                   )}
                   {matchCounts && t.id === 'cameras' && (
-                    <span className="text-[10px] px-1.5 rounded-full bg-black/15">{matchCounts.cameras}</span>
+                    <span className="text-[10px] px-1.5 rounded-full bg-black/15">
+                      {matchCounts.cameras}
+                    </span>
                   )}
                 </button>
               );
@@ -262,6 +270,10 @@ export const App: React.FC = () => {
               setActiveTab('kelvin');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+            onJumpToHistogram={() => {
+              setActiveTab('histogram');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
             onJumpToPose={(poseId) => {
               setHighlightPoseId(poseId);
               setActiveTab('poses');
@@ -271,6 +283,10 @@ export const App: React.FC = () => {
 
         {activeTab === 'kelvin' && (
           <KelvinLab activeCamera={activeCamera} initialKelvin={jumpKelvin} />
+        )}
+
+        {activeTab === 'histogram' && (
+          <HistogramLab activeCamera={activeCamera} searchQuery={globalSearch} />
         )}
 
         {activeTab === 'poses' && (
@@ -287,9 +303,9 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Mobile Bottom Fixed Navigation */}
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 px-2 pb-[env(safe-area-inset-bottom)]">
-        <div className="grid grid-cols-4 gap-1 py-1.5">
+      {/* Mobile Bottom Fixed Navigation (5-tab standard bar) */}
+      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 px-1.5 pb-[env(safe-area-inset-bottom)]">
+        <div className="grid grid-cols-5 gap-0.5 py-1.5">
           {tabs.map((t) => {
             const active = activeTab === t.id;
             return (
@@ -299,14 +315,14 @@ export const App: React.FC = () => {
                   setActiveTab(t.id);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-semibold transition-colors ${
+                className={`flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-colors ${
                   active
                     ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
                     : 'text-zinc-500 dark:text-zinc-400'
                 }`}
               >
                 {t.icon}
-                <span>{t.shortLabel}</span>
+                <span className="truncate">{t.shortLabel}</span>
               </button>
             );
           })}
